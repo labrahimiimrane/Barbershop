@@ -7,6 +7,7 @@ const PAGES = [
   { slug: "gallery", path: "/gallery" },
   { slug: "book", path: "/book" },
   { slug: "contact", path: "/contact" },
+  { slug: "privacy", path: "/privacy" },
 ] as const;
 
 const VIEWPORTS = [

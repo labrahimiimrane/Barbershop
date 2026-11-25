@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BUSINESS } from "@/lib/data/business";
 import { formatHours, formatPlatformName, phoneHref } from "@/lib/format";
 import { buildWhatsAppUrl, WHATSAPP_NUMBER } from "@/lib/whatsapp";
@@ -68,8 +69,11 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-border px-6 py-6 text-center text-xs text-muted-foreground">
-        © {BUSINESS.name}. All rights reserved.
+      <div className="flex flex-col items-center justify-center gap-2 border-t border-border px-6 py-6 text-xs text-muted-foreground sm:flex-row sm:gap-6">
+        <p>© {BUSINESS.name}. All rights reserved.</p>
+        <Link href="/privacy" className={linkClass}>
+          Privacy Policy
+        </Link>
       </div>
     </footer>
   );

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { AXE_PATH, fillValidBooking, gotoReady, settleAnimations } from "./helpers";
 
-const PAGES = ["/", "/services", "/barbers", "/gallery", "/book", "/contact"];
+const PAGES = ["/", "/services", "/barbers", "/gallery", "/book", "/contact", "/privacy"];
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 type AxeViolation = { id: string; impact: string | null; nodes: { target: string[] }[] };
@@ -34,6 +34,13 @@ for (const width of [1280, 375]) {
 }
 
 test.describe("axe interactive states", () => {
+  test("404 page", async ({ page }) => {
+    await page.goto("/this-page-does-not-exist");
+    await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
+    await settleAnimations(page, "main");
+    expect(await axeViolations(page), "404 page").toEqual([]);
+  });
+
   test("mobile menu open (375px)", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await gotoReady(page, "/");

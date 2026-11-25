@@ -26,7 +26,7 @@ test("only the hero image loads eagerly with high priority", async ({ page }) =>
 test.describe("layout stability at 375px", () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
-  for (const url of ["/", "/services", "/barbers", "/gallery", "/book", "/contact"]) {
+  for (const url of ["/", "/services", "/barbers", "/gallery", "/book", "/contact", "/privacy"]) {
     test(`${url} cumulative layout shift < 0.1`, async ({ page }) => {
       await gotoReady(page, url);
       await page.waitForTimeout(500);

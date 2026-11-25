@@ -9,9 +9,8 @@ export const BUSINESS: BusinessInfo = {
     "Brass & Blade is a neighbourhood barbershop built on old-school technique and modern style. Settle into a leather chair, enjoy a hot towel and a good conversation, and leave looking your sharpest.",
   address: ADDRESS,
   mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`,
-  phone: "+44 7700 900123",
-  // Ofcom range reserved for drama/fiction, so the placeholder never reaches a real person.
-  whatsappNumber: "447700900123",
+  phone: "+212 609 932 517",
+  whatsappNumber: "212609932517",
   openingHours: [
     { day: "Monday", closed: true },
     { day: "Tuesday", open: "09:00", close: "19:00" },
