@@ -148,7 +148,6 @@ lib/
 e2e/                 Playwright tests
 public/images/       Photos (with CREDITS.md)
 docs/screenshots/    README screenshots
-blueprint/           Planning docs and feature/fix history
 ```
 
 ## Testing

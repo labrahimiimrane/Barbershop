@@ -44,3 +44,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI workflow tooling (kept local, not part of the website)
+/blueprint/
+/.claude/
+/.agents/
+/CLAUDE.md
+/AGENTS.md
