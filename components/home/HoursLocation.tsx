@@ -1,8 +1,9 @@
-import { MapPin } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, MapPin } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { BUSINESS } from "@/lib/data/business";
-import { formatHours } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { OpeningHoursList } from "@/components/site/OpeningHoursList";
 import { SectionHeading } from "./SectionHeading";
 
 export function HoursLocation() {
@@ -13,16 +14,7 @@ export function HoursLocation() {
         <div className="grid gap-10 md:grid-cols-2">
           <div>
             <h3 className="font-heading text-xl font-semibold">Opening hours</h3>
-            <dl className="mt-4 divide-y divide-border">
-              {BUSINESS.openingHours.map((entry) => (
-                <div key={entry.day} className="flex justify-between py-2.5">
-                  <dt>{entry.day}</dt>
-                  <dd className={entry.closed ? "text-muted-foreground" : "text-foreground"}>
-                    {formatHours(entry)}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <OpeningHoursList hours={BUSINESS.openingHours} />
           </div>
           <div>
             <h3 className="font-heading text-xl font-semibold">Find us</h3>
@@ -39,6 +31,13 @@ export function HoursLocation() {
             >
               View on map
             </a>
+            <Link
+              href="/contact"
+              className="mt-4 flex w-fit items-center gap-1.5 rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            >
+              Contact details
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
           </div>
         </div>
       </div>

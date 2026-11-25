@@ -16,3 +16,13 @@ export function normalizeRating(rating?: number): number | null {
   const rounded = Math.round(rating);
   return rounded >= 1 && rounded <= 5 ? rounded : null;
 }
+
+/** tel: link for a display phone number, e.g. "+44 7700 900123" -> "tel:+447700900123". */
+export function phoneHref(phone: string): string {
+  return `tel:+${phone.replace(/\D/g, "")}`;
+}
+
+/** Display name for a social platform id, e.g. "instagram" -> "Instagram". */
+export function formatPlatformName(platform: string): string {
+  return platform.charAt(0).toUpperCase() + platform.slice(1);
+}

@@ -1,5 +1,5 @@
 import { BUSINESS } from "@/lib/data/business";
-import { formatHours } from "@/lib/format";
+import { formatHours, formatPlatformName, phoneHref } from "@/lib/format";
 import { buildWhatsAppUrl, WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
 const linkClass =
@@ -7,17 +7,11 @@ const linkClass =
 
 const headingClass = "text-xs font-semibold tracking-[0.25em] text-primary uppercase";
 
-function capitalize(value: string): string {
-  return value.charAt(0).toUpperCase() + value.slice(1);
-}
-
 function NewTab() {
   return <span className="sr-only"> (opens in a new tab)</span>;
 }
 
 export function SiteFooter() {
-  const phoneHref = `tel:+${BUSINESS.phone.replace(/\D/g, "")}`;
-
   return (
     <footer className="border-t border-border bg-card/60">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
@@ -30,7 +24,7 @@ export function SiteFooter() {
           <h2 className={headingClass}>Contact</h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
-              <a href={phoneHref} className={linkClass}>
+              <a href={phoneHref(BUSINESS.phone)} className={linkClass}>
                 {BUSINESS.phone}
               </a>
             </li>
@@ -66,7 +60,7 @@ export function SiteFooter() {
             {BUSINESS.socialLinks.map((social) => (
               <li key={social.platform}>
                 <a href={social.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  {capitalize(social.platform)}
+                  {formatPlatformName(social.platform)}
                   <NewTab />
                 </a>
               </li>
