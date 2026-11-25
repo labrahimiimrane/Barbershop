@@ -25,6 +25,8 @@ for (const width of [1280, 375]) {
     for (const url of PAGES) {
       test(`${url} has no WCAG A/AA violations`, async ({ page }) => {
         await gotoReady(page, url);
+        // Scan the final state, not mid-way through the hero entrance animation.
+        await settleAnimations(page, "main");
         expect(await axeViolations(page), `${url} at ${width}px`).toEqual([]);
       });
     }

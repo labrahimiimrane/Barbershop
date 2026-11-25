@@ -6,8 +6,8 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate flex min-h-[85svh] items-center overflow-hidden">
       <Image
-        src="/images/hero.svg"
-        alt="Inside the Brass & Blade barbershop"
+        src="/images/hero.jpg"
+        alt="Barbershop interior with black leather chairs, brick walls, and warm pendant lights"
         fill
         fetchPriority="high"
         loading="eager"

@@ -6,7 +6,8 @@ test("only the hero image loads eagerly with high priority", async ({ page }) =>
     await gotoReady(page, url);
     const images = await page.locator("img").evaluateAll((imgs) =>
       imgs.map((img) => ({
-        src: img.getAttribute("src") ?? "",
+        // Optimized images are served as /_next/image?url=%2Fimages%2F..., so decode before matching.
+        src: decodeURIComponent(img.getAttribute("src") ?? ""),
         loading: img.getAttribute("loading"),
         priority: img.getAttribute("fetchpriority"),
       })),

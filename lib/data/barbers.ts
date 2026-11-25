@@ -7,7 +7,7 @@ export const BARBERS: Barber[] = [
     role: "Founder & Master Barber",
     bio: "Twenty years behind the chair, trained in classic Italian barbering.",
     specialties: ["Classic cuts", "Straight-razor shaves", "Pompadours"],
-    image: "/images/barbers/marco-vitale.svg",
+    image: "/images/barbers/marco-vitale.jpg",
   },
   {
     id: "jay-okafor",
@@ -15,7 +15,7 @@ export const BARBERS: Barber[] = [
     role: "Senior Barber",
     bio: "Known for razor-sharp fades and crisp line-ups.",
     specialties: ["Skin fades", "Line-ups", "Textured crops"],
-    image: "/images/barbers/jay-okafor.svg",
+    image: "/images/barbers/jay-okafor.jpg",
   },
   {
     id: "luca-bern",
@@ -23,6 +23,6 @@ export const BARBERS: Barber[] = [
     role: "Barber & Beard Specialist",
     bio: "Obsessed with beard shape, symmetry, and grooming rituals.",
     specialties: ["Beard sculpting", "Hot towel treatments", "Scissor cuts"],
-    image: "/images/barbers/luca-bern.svg",
+    image: "/images/barbers/luca-bern.jpg",
   },
 ];
