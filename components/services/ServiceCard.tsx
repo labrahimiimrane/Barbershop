@@ -4,7 +4,6 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@/co
 import { BookingLink } from "@/components/site/BookingLink";
 import type { Service } from "@/lib/data/types";
 import { formatPrice } from "@/lib/format";
-import { serviceBookingMessage } from "@/lib/whatsapp";
 
 interface ServiceCardProps {
   service: Service;
@@ -29,8 +28,8 @@ export function ServiceCard({ service, headingLevel: Heading = "h3" }: ServiceCa
       <CardFooter className="border-t-0 bg-transparent pt-0">
         <BookingLink
           label="Book"
-          message={serviceBookingMessage(service)}
-          ariaLabel={`Book ${service.name} on WhatsApp (opens in a new tab)`}
+          service={service.id}
+          ariaLabel={`Book ${service.name}`}
           className="h-10 w-full"
         />
       </CardFooter>

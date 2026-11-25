@@ -1,6 +1,6 @@
 import { BUSINESS } from "@/lib/data/business";
 import { formatHours } from "@/lib/format";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
 const linkClass =
   "rounded-sm text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
@@ -35,7 +35,7 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
-              <a href={buildWhatsAppUrl(BUSINESS.whatsappNumber)} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              <a href={buildWhatsAppUrl(WHATSAPP_NUMBER)} target="_blank" rel="noopener noreferrer" className={linkClass}>
                 Message us on WhatsApp
                 <NewTab />
               </a>

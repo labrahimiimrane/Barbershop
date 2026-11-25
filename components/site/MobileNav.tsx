@@ -37,7 +37,10 @@ export function MobileNav({ children }: MobileNavProps) {
             ))}
           </ul>
         </nav>
-        <div className="mt-8">{children}</div>
+        <div className="mt-8">
+          {/* Close the sheet on navigation, like the nav links above. */}
+          <SheetClose asChild>{children}</SheetClose>
+        </div>
       </SheetContent>
     </Sheet>
   );

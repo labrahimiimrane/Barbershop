@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { BookingLink } from "@/components/site/BookingLink";
 import type { Barber } from "@/lib/data/types";
-import { barberBookingMessage } from "@/lib/whatsapp";
 
 interface BarberCardProps {
   barber: Barber;
@@ -33,8 +32,8 @@ export function BarberCard({ barber, headingLevel: Heading = "h3" }: BarberCardP
       <div className="mt-auto pt-6">
         <BookingLink
           label="Book"
-          message={barberBookingMessage(barber)}
-          ariaLabel={`Book with ${barber.name} on WhatsApp (opens in a new tab)`}
+          barber={barber.id}
+          ariaLabel={`Book with ${barber.name}`}
           className="h-10 w-full"
         />
       </div>

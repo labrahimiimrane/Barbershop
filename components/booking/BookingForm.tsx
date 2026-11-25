@@ -2,10 +2,11 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { BookingLink } from "@/components/site/BookingLink";
-import { Button } from "@/components/ui/button";
+import { MessageCircle } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   BOOKING_FIELD_ORDER,
+  buildBookingMessage,
   getTimeSlots,
   NO_PREFERENCE,
   resolveBookingParams,
@@ -20,6 +21,8 @@ import { BARBERS } from "@/lib/data/barbers";
 import { BUSINESS } from "@/lib/data/business";
 import { SERVICES } from "@/lib/data/services";
 import { formatPrice } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import { buildWhatsAppUrl, WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import { ErrorSummary } from "./ErrorSummary";
 import { CONTROL_CLASS, describedBy, Field, SelectControl } from "./Field";
 
@@ -45,7 +48,8 @@ export function BookingForm() {
   // Current time is only known in the browser; kept out of the prerender.
   const [now, setNow] = useState<Date | null>(null);
   const [showErrors, setShowErrors] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  /** wa.me URL of the last sent request; null until a valid submit. */
+  const [sentUrl, setSentUrl] = useState<string | null>(null);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read the client clock once after mount
@@ -61,13 +65,13 @@ export function BookingForm() {
   const errors: BookingErrors = showErrors ? validateBooking(request, now ?? new Date()) : {};
 
   function update<K extends keyof BookingRequest>(key: K, value: BookingRequest[K]) {
-    setSubmitted(false);
+    setSentUrl(null);
     setRequest((current) => ({ ...current, [key]: value }));
   }
 
   function handleDateChange(date: string) {
     const nextSlots = date ? getTimeSlots(date, BUSINESS.openingHours, now ?? undefined) : [];
-    setSubmitted(false);
+    setSentUrl(null);
     setRequest((current) => ({
       ...current,
       date,
@@ -83,11 +87,15 @@ export function BookingForm() {
     const firstInvalid = BOOKING_FIELD_ORDER.find((field) => found[field]);
     if (firstInvalid) {
       setShowErrors(true);
-      setSubmitted(false);
+      setSentUrl(null);
       document.getElementById(ELEMENT_IDS[firstInvalid])?.focus();
       return;
     }
-    setSubmitted(true);
+    const url = buildWhatsAppUrl(WHATSAPP_NUMBER, buildBookingMessage(request));
+    // Synchronous in the submit handler so popup blockers treat it as user-initiated.
+    // With noopener the return value is always null, so the fallback link is always shown.
+    window.open(url, "_blank", "noopener,noreferrer");
+    setSentUrl(url);
   }
 
   /** Shared aria wiring for a control. */
@@ -218,10 +226,19 @@ export function BookingForm() {
       </Button>
 
       <div aria-live="polite">
-        {submitted ? (
+        {sentUrl ? (
           <div className="flex flex-col items-center gap-4 rounded-lg bg-muted p-4 text-center">
-            <p>Online sending is almost ready. For now, tap below to message us on WhatsApp.</p>
-            <BookingLink />
+            <p>WhatsApp should open with your booking details. Send the message there to request your appointment.</p>
+            <a
+              href={sentUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 px-5")}
+            >
+              <MessageCircle aria-hidden="true" />
+              Open WhatsApp
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
         ) : null}
       </div>

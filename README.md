@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Configuration
+
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` (optional): the shop's WhatsApp number used by every booking and chat link, in international format (for example `447700900123` or `+44 7700 900123`). It is read at build time. When it is unset or doesn't contain 7–15 digits, the number in `lib/data/business.ts` is used.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

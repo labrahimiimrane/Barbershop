@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ServiceCard } from "@/components/services/ServiceCard";
-import { BookingLink } from "@/components/site/BookingLink";
+import { WhatsAppChatLink } from "@/components/site/WhatsAppChatLink";
 import { BUSINESS } from "@/lib/data/business";
 import { SERVICES } from "@/lib/data/services";
 
@@ -27,7 +27,7 @@ export default function ServicesPage() {
               Our service menu is being updated. Message us on WhatsApp for prices.
             </p>
             <div className="mt-6">
-              <BookingLink />
+              <WhatsAppChatLink />
             </div>
           </div>
         ) : (

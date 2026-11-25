@@ -2,6 +2,7 @@ import { BARBERS } from "@/lib/data/barbers";
 import { BUSINESS } from "@/lib/data/business";
 import { SERVICES } from "@/lib/data/services";
 import type { OpeningHours } from "@/lib/data/types";
+import { formatPrice } from "@/lib/format";
 
 /** Client-only booking form state. Never stored. */
 export interface BookingRequest {
@@ -141,4 +142,51 @@ export function validateBooking(request: BookingRequest, now: Date): BookingErro
   }
 
   return errors;
+}
+
+const BOOKING_DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+/** Human date for a local YYYY-MM-DD, e.g. "Friday, 27 November 2026". */
+export function formatBookingDate(date: string): string {
+  const parsed = parseLocalDate(date);
+  return parsed ? BOOKING_DATE_FORMAT.format(parsed) : date;
+}
+
+/**
+ * Pre-filled WhatsApp text for a booking request.
+ * Only call with a request for which validateBooking() returned {}.
+ */
+export function buildBookingMessage(request: BookingRequest): string {
+  const service = SERVICES.find((s) => s.id === request.serviceId);
+  const barber = BARBERS.find((b) => b.id === request.barberId);
+  const serviceLine = service
+    ? `${service.name} (${formatPrice(service.price)}, ${service.durationMinutes} min)`
+    : request.serviceId;
+
+  return [
+    `Hi ${BUSINESS.name}, I'd like to request an appointment.`,
+    "",
+    `Service: ${serviceLine}`,
+    `Barber: ${barber ? barber.name : "No preference"}`,
+    `Date: ${formatBookingDate(request.date)}`,
+    `Time: ${request.time}`,
+    `Name: ${request.customerName.trim()}`,
+    `Phone: ${request.phone.trim()}`,
+    "",
+    "Please let me know if this time is available. Thank you!",
+  ].join("\n");
+}
+
+/** Link to the booking form, optionally preselecting a service and/or barber. */
+export function bookingHref(params: { service?: string; barber?: string } = {}): string {
+  const query = new URLSearchParams();
+  if (params.service) query.set("service", params.service);
+  if (params.barber) query.set("barber", params.barber);
+  const qs = query.toString();
+  return qs ? `/book?${qs}` : "/book";
 }

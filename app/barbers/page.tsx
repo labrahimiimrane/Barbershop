@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BarberCard } from "@/components/barbers/BarberCard";
-import { BookingLink } from "@/components/site/BookingLink";
+import { WhatsAppChatLink } from "@/components/site/WhatsAppChatLink";
 import { BARBERS } from "@/lib/data/barbers";
 import { BUSINESS } from "@/lib/data/business";
 
@@ -25,7 +25,7 @@ export default function BarbersPage() {
           <div className="mx-auto max-w-xl rounded-xl bg-card p-8 text-center ring-1 ring-foreground/10">
             <p className="text-muted-foreground">Our team page is being updated. Message us on WhatsApp to book.</p>
             <div className="mt-6">
-              <BookingLink />
+              <WhatsAppChatLink />
             </div>
           </div>
         ) : (

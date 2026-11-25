@@ -1,5 +1,4 @@
 import { BUSINESS } from "@/lib/data/business";
-import type { Barber, Service } from "@/lib/data/types";
 
 /** Builds a WhatsApp click-to-chat URL: https://wa.me/<digits>[?text=<encoded>]. */
 export function buildWhatsAppUrl(number: string, message?: string): string {
@@ -8,12 +7,13 @@ export function buildWhatsAppUrl(number: string, message?: string): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-/** WhatsApp message for booking one specific service. */
-export function serviceBookingMessage(service: Service): string {
-  return `Hi ${BUSINESS.name}, I'd like to book a ${service.name}.`;
+function resolveWhatsAppNumber(configured: string | undefined): string {
+  const digits = (configured ?? "").replace(/\D/g, "");
+  return digits.length >= 7 && digits.length <= 15 ? digits : BUSINESS.whatsappNumber;
 }
 
-/** WhatsApp message for booking with one specific barber. */
-export function barberBookingMessage(barber: Barber): string {
-  return `Hi ${BUSINESS.name}, I'd like to book an appointment with ${barber.name}.`;
-}
+/**
+ * The shop's WhatsApp number: NEXT_PUBLIC_WHATSAPP_NUMBER when it holds 7–15 digits,
+ * otherwise the number in lib/data/business.ts. Inlined at build time.
+ */
+export const WHATSAPP_NUMBER = resolveWhatsAppNumber(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER);
