@@ -22,7 +22,7 @@ Start with your first real slice of functionality.
 - [x] 2. **Website Navigation and Footer** - Implement responsive navigation and a footer with contact details, opening hours, location, and social links.
 - [x] 3. **Services and Pricing** - Display barber services with descriptions, prices, durations, and booking actions.
 - [x] 4. **Barber Team Section** - Showcase barber profiles, specialties, biographies, and photos.
-- [ ] 5. **Gallery** - Create a responsive photo gallery with an image viewing experience.
+- [x] 5. **Gallery** - Create a responsive photo gallery with an image viewing experience.
 
 ### Appointment booking
 
