@@ -88,6 +88,7 @@ For a standard Next.js project. Change or remove if you're using something else.
 - Build: `npm run build`
 - Production server: `npm run start`
 - Lint: `npm run lint`
+- Browser tests: `npm run test:browser` (Playwright, Chromium; builds and serves the app on port 3100)
 
 Testing is opt-in. If this project does not already have a unit test runner, run
 `/tests` or `$tests` to add one and update this section with the real test
