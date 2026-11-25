@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BookingForm } from "@/components/booking/BookingForm";
 import { BUSINESS } from "@/lib/data/business";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: `Book an Appointment | ${BUSINESS.name}`,
+export const metadata: Metadata = pageMetadata({
+  title: "Book an Appointment",
   description: `Request an appointment at ${BUSINESS.name}: choose a service, barber, date, and time.`,
-};
+  path: "/book",
+});
 
 function BookingFormFallback() {
   return (

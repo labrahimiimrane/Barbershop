@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { WhatsAppChatLink } from "@/components/site/WhatsAppChatLink";
 import { BUSINESS } from "@/lib/data/business";
+import { pageMetadata } from "@/lib/site";
 import { SERVICES } from "@/lib/data/services";
 
-export const metadata: Metadata = {
-  title: `Services & Pricing | ${BUSINESS.name}`,
+export const metadata: Metadata = pageMetadata({
+  title: "Services & Pricing",
   description: `Haircuts, fades, beard sculpting, and hot towel shaves at ${BUSINESS.name}, with prices and durations. Book on WhatsApp.`,
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

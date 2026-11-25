@@ -6,13 +6,15 @@ import { OpeningHoursList } from "@/components/site/OpeningHoursList";
 import { WhatsAppChatLink } from "@/components/site/WhatsAppChatLink";
 import { buttonVariants } from "@/components/ui/button";
 import { BUSINESS } from "@/lib/data/business";
+import { pageMetadata } from "@/lib/site";
 import { formatPlatformName, phoneHref } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: `Contact & Location | ${BUSINESS.name}`,
+export const metadata: Metadata = pageMetadata({
+  title: "Contact & Location",
   description: `Call, message on WhatsApp, or visit ${BUSINESS.name} at ${BUSINESS.address}. Opening hours and directions.`,
-};
+  path: "/contact",
+});
 
 function Card({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (

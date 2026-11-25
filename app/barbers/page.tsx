@@ -3,11 +3,13 @@ import { BarberCard } from "@/components/barbers/BarberCard";
 import { WhatsAppChatLink } from "@/components/site/WhatsAppChatLink";
 import { BARBERS } from "@/lib/data/barbers";
 import { BUSINESS } from "@/lib/data/business";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: `Our Barbers | ${BUSINESS.name}`,
+export const metadata: Metadata = pageMetadata({
+  title: "Our Barbers",
   description: `Meet the barbers at ${BUSINESS.name}: specialists in fades, classic cuts, beard sculpting, and hot towel shaves. Book with your favourite on WhatsApp.`,
-};
+  path: "/barbers",
+});
 
 export default function BarbersPage() {
   return (

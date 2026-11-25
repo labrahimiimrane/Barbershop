@@ -35,7 +35,7 @@ Start with your first real slice of functionality.
 
 - [x] 10. **Testimonials Section** - Display customer reviews to build trust and credibility.
 - [x] 11. **Contact and Location Section** - Display business contact information, opening hours, address, map, and social media links.
-- [ ] 12. **SEO and Metadata** - Add page titles, descriptions, social sharing metadata, and appropriate SEO structure.
+- [x] 12. **SEO and Metadata** - Add page titles, descriptions, social sharing metadata, and appropriate SEO structure.
 
 ### Final improvements
 

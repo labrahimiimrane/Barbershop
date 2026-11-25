@@ -23,6 +23,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 ## Configuration
 
 - `NEXT_PUBLIC_WHATSAPP_NUMBER` (optional): the shop's WhatsApp number used by every booking and chat link, in international format (for example `447700900123` or `+44 7700 900123`). It is read at build time. When it is unset or doesn't contain 7–15 digits, the number in `lib/data/business.ts` is used.
+- `NEXT_PUBLIC_SITE_URL` (optional): the public site address used for canonical URLs, social previews, the sitemap, and structured data (for example `https://brassandblade.example`). When unset, Vercel's production URL (`VERCEL_PROJECT_PRODUCTION_URL`, set automatically) is used, and `http://localhost:3000` in local builds.
 
 ## Learn More
 

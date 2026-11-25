@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 import { BookingLink } from "@/components/site/BookingLink";
 import { BUSINESS } from "@/lib/data/business";
+import { pageMetadata } from "@/lib/site";
 import { GALLERY } from "@/lib/data/gallery";
 
-export const metadata: Metadata = {
-  title: `Gallery | ${BUSINESS.name}`,
+export const metadata: Metadata = pageMetadata({
+  title: "Gallery",
   description: `Fades, classic cuts, beard work, and shaves from the chairs at ${BUSINESS.name}. See our work, then book on WhatsApp.`,
-};
+  path: "/gallery",
+});
 
 export default function GalleryPage() {
   return (
