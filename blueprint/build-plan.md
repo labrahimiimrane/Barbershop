@@ -27,7 +27,7 @@ Start with your first real slice of functionality.
 ### Appointment booking
 
 - [x] 6. **Appointment Booking Form** - Allow customers to select a service, barber, preferred date and time, and enter their contact information.
-- [ ] 7. **Booking Form Validation** - Validate required fields and display clear feedback for invalid or incomplete information.
+- [x] 7. **Booking Form Validation** - Validate required fields and display clear feedback for invalid or incomplete information.
 - [ ] 8. **WhatsApp Booking Integration** - Generate a pre-filled WhatsApp message containing appointment details and open the barbershop's WhatsApp chat.
 - [ ] 9. **Booking Confirmation Experience** - Display clear instructions after opening WhatsApp and explain that the appointment requires confirmation from the barbershop.
 

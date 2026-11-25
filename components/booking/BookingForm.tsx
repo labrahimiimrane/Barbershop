@@ -4,12 +4,34 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { BookingLink } from "@/components/site/BookingLink";
 import { Button } from "@/components/ui/button";
-import { getTimeSlots, NO_PREFERENCE, resolveBookingParams, todayIso, weekdayName, type BookingRequest } from "@/lib/booking";
+import {
+  BOOKING_FIELD_ORDER,
+  getTimeSlots,
+  NO_PREFERENCE,
+  resolveBookingParams,
+  todayIso,
+  validateBooking,
+  weekdayName,
+  type BookingErrors,
+  type BookingField,
+  type BookingRequest,
+} from "@/lib/booking";
 import { BARBERS } from "@/lib/data/barbers";
 import { BUSINESS } from "@/lib/data/business";
 import { SERVICES } from "@/lib/data/services";
 import { formatPrice } from "@/lib/format";
-import { CONTROL_CLASS, Field, SelectControl } from "./Field";
+import { ErrorSummary } from "./ErrorSummary";
+import { CONTROL_CLASS, describedBy, Field, SelectControl } from "./Field";
+
+/** DOM ids of the controls; kept stable because labels already reference them. */
+const ELEMENT_IDS: Record<BookingField, string> = {
+  serviceId: "service",
+  barberId: "barber",
+  date: "date",
+  time: "time",
+  customerName: "customerName",
+  phone: "phone",
+};
 
 export function BookingForm() {
   const searchParams = useSearchParams();
@@ -22,6 +44,7 @@ export function BookingForm() {
   }));
   // Current time is only known in the browser; kept out of the prerender.
   const [now, setNow] = useState<Date | null>(null);
+  const [showErrors, setShowErrors] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -33,6 +56,9 @@ export function BookingForm() {
     () => (request.date ? getTimeSlots(request.date, BUSINESS.openingHours, now ?? undefined) : []),
     [request.date, now],
   );
+
+  // Derived, never stored, so messages clear as soon as a field becomes valid.
+  const errors: BookingErrors = showErrors ? validateBooking(request, now ?? new Date()) : {};
 
   function update<K extends keyof BookingRequest>(key: K, value: BookingRequest[K]) {
     setSubmitted(false);
@@ -51,7 +77,26 @@ export function BookingForm() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const submitTime = new Date();
+    setNow(submitTime);
+    const found = validateBooking(request, submitTime);
+    const firstInvalid = BOOKING_FIELD_ORDER.find((field) => found[field]);
+    if (firstInvalid) {
+      setShowErrors(true);
+      setSubmitted(false);
+      document.getElementById(ELEMENT_IDS[firstInvalid])?.focus();
+      return;
+    }
     setSubmitted(true);
+  }
+
+  /** Shared aria wiring for a control. */
+  function aria(field: BookingField, hasHelper = false) {
+    const id = ELEMENT_IDS[field];
+    return {
+      "aria-invalid": errors[field] ? true : undefined,
+      "aria-describedby": describedBy(id, Boolean(errors[field]), hasHelper),
+    };
   }
 
   let timeHelper = "Times are in 30-minute slots within our opening hours.";
@@ -69,9 +114,20 @@ export function BookingForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-6 rounded-xl bg-card p-6 ring-1 ring-foreground/10 sm:p-8">
-      <Field id="service" label="Service">
-        <SelectControl id="service" name="service" required value={request.serviceId} onChange={(e) => update("serviceId", e.target.value)}>
+    <form
+      noValidate
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-6 rounded-xl bg-card p-6 ring-1 ring-foreground/10 sm:p-8"
+    >
+      <Field id="service" label="Service" error={errors.serviceId}>
+        <SelectControl
+          id="service"
+          name="service"
+          required
+          value={request.serviceId}
+          onChange={(e) => update("serviceId", e.target.value)}
+          {...aria("serviceId")}
+        >
           <option value="">Select a service</option>
           {SERVICES.map((service) => (
             <option key={service.id} value={service.id}>
@@ -81,8 +137,8 @@ export function BookingForm() {
         </SelectControl>
       </Field>
 
-      <Field id="barber" label="Barber">
-        <SelectControl id="barber" name="barber" value={request.barberId} onChange={(e) => update("barberId", e.target.value)}>
+      <Field id="barber" label="Barber" error={errors.barberId}>
+        <SelectControl id="barber" name="barber" value={request.barberId} onChange={(e) => update("barberId", e.target.value)} {...aria("barberId")}>
           <option value={NO_PREFERENCE}>No preference</option>
           {BARBERS.map((barber) => (
             <option key={barber.id} value={barber.id}>
@@ -93,7 +149,7 @@ export function BookingForm() {
       </Field>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <Field id="date" label="Date">
+        <Field id="date" label="Date" error={errors.date}>
           <input
             id="date"
             name="date"
@@ -103,18 +159,19 @@ export function BookingForm() {
             value={request.date}
             onChange={(e) => handleDateChange(e.target.value)}
             className={CONTROL_CLASS}
+            {...aria("date")}
           />
         </Field>
 
-        <Field id="time" label="Time" helper={timeHelper}>
+        <Field id="time" label="Time" helper={timeHelper} error={errors.time}>
           <SelectControl
             id="time"
             name="time"
             required
             disabled={!request.date}
-            aria-describedby="time-help"
             value={request.time}
             onChange={(e) => update("time", e.target.value)}
+            {...aria("time", true)}
           >
             <option value="">{timePlaceholder}</option>
             {slots.map((slot) => (
@@ -126,7 +183,7 @@ export function BookingForm() {
         </Field>
       </div>
 
-      <Field id="customerName" label="Your name">
+      <Field id="customerName" label="Your name" error={errors.customerName}>
         <input
           id="customerName"
           name="customerName"
@@ -136,22 +193,25 @@ export function BookingForm() {
           value={request.customerName}
           onChange={(e) => update("customerName", e.target.value)}
           className={CONTROL_CLASS}
+          {...aria("customerName")}
         />
       </Field>
 
-      <Field id="phone" label="Phone number" helper="We'll use this number on WhatsApp.">
+      <Field id="phone" label="Phone number" helper="We'll use this number on WhatsApp." error={errors.phone}>
         <input
           id="phone"
           name="phone"
           type="tel"
           required
           autoComplete="tel"
-          aria-describedby="phone-help"
           value={request.phone}
           onChange={(e) => update("phone", e.target.value)}
           className={CONTROL_CLASS}
+          {...aria("phone", true)}
         />
       </Field>
+
+      <ErrorSummary errors={errors} />
 
       <Button type="submit" size="lg" className="h-12 text-sm font-semibold tracking-wide uppercase">
         Continue

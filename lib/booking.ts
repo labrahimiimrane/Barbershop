@@ -1,4 +1,5 @@
 import { BARBERS } from "@/lib/data/barbers";
+import { BUSINESS } from "@/lib/data/business";
 import { SERVICES } from "@/lib/data/services";
 import type { OpeningHours } from "@/lib/data/types";
 
@@ -74,4 +75,70 @@ export function resolveBookingParams(params: {
   const serviceId = SERVICES.some((s) => s.id === params.service) ? (params.service as string) : "";
   const barberId = BARBERS.some((b) => b.id === params.barber) ? (params.barber as string) : NO_PREFERENCE;
   return { serviceId, barberId };
+}
+
+export type BookingField = "serviceId" | "barberId" | "date" | "time" | "customerName" | "phone";
+
+/** One message per invalid field. An empty object means the request is valid. */
+export type BookingErrors = Partial<Record<BookingField, string>>;
+
+export const BOOKING_FIELD_ORDER: BookingField[] = ["serviceId", "barberId", "date", "time", "customerName", "phone"];
+
+export const BOOKING_FIELD_LABELS: Record<BookingField, string> = {
+  serviceId: "Service",
+  barberId: "Barber",
+  date: "Date",
+  time: "Time",
+  customerName: "Your name",
+  phone: "Phone number",
+};
+
+/** Optional leading +, digits with spaces, dashes, dots, or brackets, and 7–15 digits in total. */
+export function isValidPhone(value: string): boolean {
+  const trimmed = value.trim();
+  if (!/^\+?[\d\s\-.()]+$/.test(trimmed)) return false;
+  const digits = trimmed.replace(/\D/g, "").length;
+  return digits >= 7 && digits <= 15;
+}
+
+/** Validates a booking request against the shop's data and opening hours at `now`. */
+export function validateBooking(request: BookingRequest, now: Date): BookingErrors {
+  const errors: BookingErrors = {};
+
+  if (!SERVICES.some((s) => s.id === request.serviceId)) {
+    errors.serviceId = "Please choose a service.";
+  }
+  if (request.barberId !== NO_PREFERENCE && !BARBERS.some((b) => b.id === request.barberId)) {
+    errors.barberId = "Please choose a barber or No preference.";
+  }
+
+  const day = weekdayName(request.date);
+  const entry = BUSINESS.openingHours.find((h) => h.day === day);
+  if (!day) {
+    errors.date = "Please choose a date.";
+  } else if (request.date < todayIso(now)) {
+    errors.date = "Please choose today or a later date.";
+  } else if (!entry || entry.closed) {
+    errors.date = `We're closed on ${day}s. Please choose another day.`;
+  } else {
+    const slots = getTimeSlots(request.date, BUSINESS.openingHours, now);
+    if (slots.length === 0) {
+      errors.time = "No times left today. Please choose another day.";
+    } else if (!request.time) {
+      errors.time = "Please choose a time.";
+    } else if (!slots.includes(request.time)) {
+      errors.time = "That time is no longer available. Please choose another.";
+    }
+  }
+
+  if (!request.customerName.trim()) {
+    errors.customerName = "Please enter your name.";
+  }
+  if (!request.phone.trim()) {
+    errors.phone = "Please enter your phone number.";
+  } else if (!isValidPhone(request.phone)) {
+    errors.phone = "Please enter a valid phone number, e.g. 07700 900123.";
+  }
+
+  return errors;
 }
