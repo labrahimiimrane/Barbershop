@@ -1,7 +1,9 @@
-import { Clock } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { ServiceCard } from "@/components/services/ServiceCard";
 import { FEATURED_SERVICES } from "@/lib/data/services";
-import { formatPrice } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { SectionHeading } from "./SectionHeading";
 
 export function FeaturedServices() {
@@ -19,24 +21,16 @@ export function FeaturedServices() {
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURED_SERVICES.map((service) => (
             <li key={service.id}>
-              <Card className="h-full transition-colors hover:ring-primary/40">
-                <CardHeader>
-                  <CardTitle className="text-xl font-semibold">
-                    <h3>{service.name}</h3>
-                  </CardTitle>
-                  <CardDescription>{service.description}</CardDescription>
-                </CardHeader>
-                <CardContent className="mt-auto flex items-center justify-between">
-                  <span className="font-heading text-2xl font-bold text-primary">{formatPrice(service.price)}</span>
-                  <span className="flex items-center gap-1.5 text-muted-foreground">
-                    <Clock aria-hidden="true" className="size-4" />
-                    {service.durationMinutes} min
-                  </span>
-                </CardContent>
-              </Card>
+              <ServiceCard service={service} />
             </li>
           ))}
         </ul>
+        <div className="mt-10 text-center">
+          <Link href="/services" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 px-5")}>
+            View all services
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );

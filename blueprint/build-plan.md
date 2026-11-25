@@ -20,7 +20,7 @@ Start with your first real slice of functionality.
 
 - [x] 1. **Homepage** - Build a modern homepage with hero section, introduction, featured services, team preview, gallery preview, testimonials, and booking calls to action.
 - [x] 2. **Website Navigation and Footer** - Implement responsive navigation and a footer with contact details, opening hours, location, and social links.
-- [ ] 3. **Services and Pricing** - Display barber services with descriptions, prices, durations, and booking actions.
+- [x] 3. **Services and Pricing** - Display barber services with descriptions, prices, durations, and booking actions.
 - [ ] 4. **Barber Team Section** - Showcase barber profiles, specialties, biographies, and photos.
 - [ ] 5. **Gallery** - Create a responsive photo gallery with an image viewing experience.
 
