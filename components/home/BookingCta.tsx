@@ -1,4 +1,4 @@
-import { BookingLink } from "./BookingLink";
+import { BookingLink } from "@/components/site/BookingLink";
 
 export function BookingCta() {
   return (

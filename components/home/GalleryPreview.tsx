@@ -6,7 +6,7 @@ export function GalleryPreview() {
   if (FEATURED_GALLERY.length === 0) return null;
 
   return (
-    <section aria-labelledby="gallery-title" className="bg-card/40 px-6 py-20 sm:py-28">
+    <section id="gallery" aria-labelledby="gallery-title" className="bg-card/40 px-6 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHeading id="gallery-title" eyebrow="Our work" title="Fresh from the chair" />
         <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">

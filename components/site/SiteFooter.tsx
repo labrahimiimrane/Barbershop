@@ -1,0 +1,82 @@
+import { BUSINESS } from "@/lib/data/business";
+import { formatHours } from "@/lib/format";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
+const linkClass =
+  "rounded-sm text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
+
+const headingClass = "text-xs font-semibold tracking-[0.25em] text-primary uppercase";
+
+function capitalize(value: string): string {
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+function NewTab() {
+  return <span className="sr-only"> (opens in a new tab)</span>;
+}
+
+export function SiteFooter() {
+  const phoneHref = `tel:+${BUSINESS.phone.replace(/\D/g, "")}`;
+
+  return (
+    <footer className="border-t border-border bg-card/60">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p className="font-heading text-2xl font-bold">{BUSINESS.name}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{BUSINESS.tagline}</p>
+        </div>
+
+        <div>
+          <h2 className={headingClass}>Contact</h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li>
+              <a href={phoneHref} className={linkClass}>
+                {BUSINESS.phone}
+              </a>
+            </li>
+            <li>
+              <a href={buildWhatsAppUrl(BUSINESS.whatsappNumber)} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                Message us on WhatsApp
+                <NewTab />
+              </a>
+            </li>
+          </ul>
+          <address className="mt-4 text-sm text-muted-foreground not-italic">{BUSINESS.address}</address>
+          <a href={BUSINESS.mapUrl} target="_blank" rel="noopener noreferrer" className={`${linkClass} mt-2 inline-block text-sm`}>
+            View on map
+            <NewTab />
+          </a>
+        </div>
+
+        <div>
+          <h2 className={headingClass}>Opening hours</h2>
+          <dl className="mt-4 space-y-1.5 text-sm">
+            {BUSINESS.openingHours.map((entry) => (
+              <div key={entry.day} className="flex justify-between gap-4">
+                <dt className="text-muted-foreground">{entry.day}</dt>
+                <dd>{formatHours(entry)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div>
+          <h2 className={headingClass}>Follow us</h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            {BUSINESS.socialLinks.map((social) => (
+              <li key={social.platform}>
+                <a href={social.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  {capitalize(social.platform)}
+                  <NewTab />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-border px-6 py-6 text-center text-xs text-muted-foreground">
+        © {BUSINESS.name}. All rights reserved.
+      </div>
+    </footer>
+  );
+}

@@ -8,7 +8,7 @@ export function FeaturedServices() {
   if (FEATURED_SERVICES.length === 0) return null;
 
   return (
-    <section aria-labelledby="services-title" className="bg-card/40 px-6 py-20 sm:py-28">
+    <section id="services" aria-labelledby="services-title" className="bg-card/40 px-6 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           id="services-title"

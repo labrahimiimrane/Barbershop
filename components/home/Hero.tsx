@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { BUSINESS } from "@/lib/data/business";
-import { BookingLink } from "./BookingLink";
+import { BookingLink } from "@/components/site/BookingLink";
 
 export function Hero() {
   return (

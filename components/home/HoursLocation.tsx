@@ -1,12 +1,13 @@
 import { MapPin } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { BUSINESS } from "@/lib/data/business";
+import { formatHours } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "./SectionHeading";
 
 export function HoursLocation() {
   return (
-    <section aria-labelledby="visit-title" className="bg-card/40 px-6 py-20 sm:py-28">
+    <section id="contact" aria-labelledby="visit-title" className="bg-card/40 px-6 py-20 sm:py-28">
       <div className="mx-auto max-w-4xl">
         <SectionHeading id="visit-title" eyebrow="Visit us" title="Hours & location" />
         <div className="grid gap-10 md:grid-cols-2">
@@ -17,7 +18,7 @@ export function HoursLocation() {
                 <div key={entry.day} className="flex justify-between py-2.5">
                   <dt>{entry.day}</dt>
                   <dd className={entry.closed ? "text-muted-foreground" : "text-foreground"}>
-                    {entry.closed ? "Closed" : `${entry.open} – ${entry.close}`}
+                    {formatHours(entry)}
                   </dd>
                 </div>
               ))}

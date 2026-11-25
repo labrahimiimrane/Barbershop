@@ -6,7 +6,7 @@ export function TeamPreview() {
   if (BARBERS.length === 0) return null;
 
   return (
-    <section aria-labelledby="team-title" className="px-6 py-20 sm:py-28">
+    <section id="barbers" aria-labelledby="team-title" className="px-6 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHeading id="team-title" eyebrow="The team" title="Meet your barbers" />
         <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
