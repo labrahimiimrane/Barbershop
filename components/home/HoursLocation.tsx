@@ -33,7 +33,7 @@ export function HoursLocation() {
             </a>
             <Link
               href="/contact"
-              className="mt-4 flex w-fit items-center gap-1.5 rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="mt-4 flex min-h-6 w-fit items-center gap-1.5 rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               Contact details
               <ArrowRight aria-hidden="true" className="size-4" />

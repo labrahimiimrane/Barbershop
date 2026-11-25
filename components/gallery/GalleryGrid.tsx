@@ -101,10 +101,10 @@ export function GalleryGrid({ images, className }: GalleryGridProps) {
               </div>
               {count > 1 ? (
                 <div className="flex shrink-0 gap-2">
-                  <Button variant="outline" size="icon-lg" onClick={() => step(-1)} aria-label="Previous image">
+                  <Button variant="outline" size="icon-lg" className="size-11" onClick={() => step(-1)} aria-label="Previous image">
                     <ChevronLeft aria-hidden="true" />
                   </Button>
-                  <Button variant="outline" size="icon-lg" onClick={() => step(1)} aria-label="Next image">
+                  <Button variant="outline" size="icon-lg" className="size-11" onClick={() => step(1)} aria-label="Next image">
                     <ChevronRight aria-hidden="true" />
                   </Button>
                 </div>

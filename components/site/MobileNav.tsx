@@ -16,7 +16,7 @@ interface MobileNavProps {
 export function MobileNav({ children }: MobileNavProps) {
   return (
     <Sheet>
-      <SheetTrigger aria-label="Open menu" className={cn(buttonVariants({ variant: "ghost", size: "icon-lg" }), "md:hidden")}>
+      <SheetTrigger aria-label="Open menu" className={cn(buttonVariants({ variant: "ghost", size: "icon-lg" }), "size-11 lg:hidden")}>
         <Menu aria-hidden="true" className="size-6" />
       </SheetTrigger>
       <SheetContent side="right" className="gap-0 px-6 pt-16 pb-8">

@@ -104,7 +104,7 @@ export default function ContactPage() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-sm text-lg font-medium underline-offset-4 hover:text-primary hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                      className="inline-flex min-h-11 items-center rounded-sm text-lg font-medium underline-offset-4 hover:text-primary hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
                     >
                       {formatPlatformName(social.platform)}
                       <span className="sr-only"> (opens in a new tab)</span>

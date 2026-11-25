@@ -30,7 +30,7 @@ export function ServiceCard({ service, headingLevel: Heading = "h3" }: ServiceCa
           label="Book"
           service={service.id}
           ariaLabel={`Book ${service.name}`}
-          className="h-10 w-full"
+          className="h-11 w-full"
         />
       </CardFooter>
     </Card>

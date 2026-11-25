@@ -16,11 +16,11 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6">
         <Link
           href="/"
-          className="rounded-sm font-heading text-xl font-bold tracking-wide focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="shrink-0 rounded-sm font-heading text-xl font-bold tracking-wide whitespace-nowrap focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           {BUSINESS.name}
         </Link>
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-7">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
@@ -34,7 +34,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <BookingLink className="h-10 px-4 text-xs" />
         </div>
         <MobileNav>

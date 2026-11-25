@@ -34,7 +34,7 @@ export function BarberCard({ barber, headingLevel: Heading = "h3" }: BarberCardP
           label="Book"
           barber={barber.id}
           ariaLabel={`Book with ${barber.name}`}
-          className="h-10 w-full"
+          className="h-11 w-full"
         />
       </div>
     </article>

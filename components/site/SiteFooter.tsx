@@ -3,7 +3,7 @@ import { formatHours, formatPlatformName, phoneHref } from "@/lib/format";
 import { buildWhatsAppUrl, WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
 const linkClass =
-  "rounded-sm text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
+  "inline-flex min-h-6 items-center rounded-sm text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
 
 const headingClass = "text-xs font-semibold tracking-[0.25em] text-primary uppercase";
 
@@ -36,7 +36,7 @@ export function SiteFooter() {
             </li>
           </ul>
           <address className="mt-4 text-sm text-muted-foreground not-italic">{BUSINESS.address}</address>
-          <a href={BUSINESS.mapUrl} target="_blank" rel="noopener noreferrer" className={`${linkClass} mt-2 inline-block text-sm`}>
+          <a href={BUSINESS.mapUrl} target="_blank" rel="noopener noreferrer" className={`${linkClass} mt-2 text-sm`}>
             View on map
             <NewTab />
           </a>
