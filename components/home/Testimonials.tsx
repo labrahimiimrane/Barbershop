@@ -30,7 +30,7 @@ export function Testimonials() {
             const rating = normalizeRating(testimonial.rating);
             return (
               <li key={testimonial.id}>
-                <figure className="flex h-full flex-col gap-4 rounded-xl bg-card p-6 ring-1 ring-foreground/10">
+                <figure className="flex h-full flex-col gap-4 rounded-xl bg-card p-6 ring-1 ring-foreground/10 transition-[transform,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-black/40">
                   {rating !== null ? <Rating rating={rating} /> : null}
                   <blockquote className="flex-1 text-foreground/90">“{testimonial.text}”</blockquote>
                   <figcaption className="text-sm font-semibold text-primary">{testimonial.customerName}</figcaption>

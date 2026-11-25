@@ -22,10 +22,11 @@ const LINK_MIN = 24; // WCAG 2.2 target-size minimum for text links
 async function loadAllImages(page: Page) {
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight) {
-      window.scrollTo(0, y);
+      // "instant" overrides the site's smooth anchor scrolling so each step lands immediately.
+      window.scrollTo({ top: y, behavior: "instant" });
       await new Promise((resolve) => setTimeout(resolve, 50));
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
   });
   await page.waitForFunction(() => Array.from(document.images).every((img) => img.complete));
 }

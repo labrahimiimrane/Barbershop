@@ -9,7 +9,7 @@ interface BarberCardProps {
 
 export function BarberCard({ barber, headingLevel: Heading = "h3" }: BarberCardProps) {
   return (
-    <article className="group flex h-full flex-col">
+    <article className="group flex h-full flex-col rounded-xl transition-[transform,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-black/40">
       <div className="relative aspect-[4/5] overflow-hidden rounded-xl ring-1 ring-foreground/10">
         <Image
           src={barber.image}

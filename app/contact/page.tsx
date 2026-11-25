@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
 
 function Card({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col rounded-xl bg-card p-6 ring-1 ring-foreground/10 sm:p-8">
+    <section aria-labelledby={id} className="flex flex-col rounded-xl bg-card p-6 ring-1 ring-foreground/10 sm:p-8 transition-[transform,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-black/40">
       <h2 id={id} className="font-heading text-2xl font-semibold">
         {title}
       </h2>

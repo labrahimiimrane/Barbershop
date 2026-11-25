@@ -62,7 +62,7 @@ export function GalleryGrid({ images, className }: GalleryGridProps) {
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 33vw, 50vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
               />
             </button>
           </li>

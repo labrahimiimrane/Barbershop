@@ -12,7 +12,7 @@ interface ServiceCardProps {
 
 export function ServiceCard({ service, headingLevel: Heading = "h3" }: ServiceCardProps) {
   return (
-    <Card className="h-full gap-5 transition-colors hover:ring-primary/40">
+    <Card className="h-full gap-5 transition-[transform,box-shadow,color] duration-300 hover:ring-primary/40 motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-black/40">
       <CardHeader className="gap-2">
         {service.featured ? <Badge className="mb-1 tracking-wide uppercase">Popular</Badge> : null}
         <Heading className="font-heading text-xl font-semibold">{service.name}</Heading>
