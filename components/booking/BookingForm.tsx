@@ -1,9 +1,8 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { MessageCircle } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
 import {
   BOOKING_FIELD_ORDER,
   buildBookingMessage,
@@ -21,8 +20,9 @@ import { BARBERS } from "@/lib/data/barbers";
 import { BUSINESS } from "@/lib/data/business";
 import { SERVICES } from "@/lib/data/services";
 import { formatPrice } from "@/lib/format";
-import { cn } from "@/lib/utils";
 import { buildWhatsAppUrl, WHATSAPP_NUMBER } from "@/lib/whatsapp";
+import { BookingReview } from "./BookingReview";
+import { BookingSent } from "./BookingSent";
 import { ErrorSummary } from "./ErrorSummary";
 import { CONTROL_CLASS, describedBy, Field, SelectControl } from "./Field";
 
@@ -34,6 +34,17 @@ const ELEMENT_IDS: Record<BookingField, string> = {
   time: "time",
   customerName: "customerName",
   phone: "phone",
+};
+
+type BookingStep = "form" | "review" | "sent";
+
+const EMPTY_REQUEST: BookingRequest = {
+  serviceId: "",
+  barberId: NO_PREFERENCE,
+  date: "",
+  time: "",
+  customerName: "",
+  phone: "",
 };
 
 export function BookingForm() {
@@ -48,13 +59,27 @@ export function BookingForm() {
   // Current time is only known in the browser; kept out of the prerender.
   const [now, setNow] = useState<Date | null>(null);
   const [showErrors, setShowErrors] = useState(false);
-  /** wa.me URL of the last sent request; null until a valid submit. */
+  const [step, setStep] = useState<BookingStep>("form");
+  /** wa.me URL opened by the last Send; shown again on the confirmation screen. */
   const [sentUrl, setSentUrl] = useState<string | null>(null);
+  /** What to focus after the next step change: "review", "sent", or a control id. */
+  const pendingFocus = useRef<string | null>(null);
+  const reviewHeading = useRef<HTMLHeadingElement>(null);
+  const sentHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read the client clock once after mount
     setNow(new Date());
   }, []);
+
+  useEffect(() => {
+    const target = pendingFocus.current;
+    if (!target) return;
+    pendingFocus.current = null;
+    if (target === "review") reviewHeading.current?.focus();
+    else if (target === "sent") sentHeading.current?.focus();
+    else document.getElementById(target)?.focus();
+  }, [step]);
 
   const slots = useMemo(
     () => (request.date ? getTimeSlots(request.date, BUSINESS.openingHours, now ?? undefined) : []),
@@ -65,13 +90,11 @@ export function BookingForm() {
   const errors: BookingErrors = showErrors ? validateBooking(request, now ?? new Date()) : {};
 
   function update<K extends keyof BookingRequest>(key: K, value: BookingRequest[K]) {
-    setSentUrl(null);
     setRequest((current) => ({ ...current, [key]: value }));
   }
 
   function handleDateChange(date: string) {
     const nextSlots = date ? getTimeSlots(date, BUSINESS.openingHours, now ?? undefined) : [];
-    setSentUrl(null);
     setRequest((current) => ({
       ...current,
       date,
@@ -79,23 +102,55 @@ export function BookingForm() {
     }));
   }
 
+  /** Validates at `at`; on failure shows errors on the form and queues focus on the first invalid field. */
+  function checkRequest(at: Date): boolean {
+    setNow(at);
+    const found = validateBooking(request, at);
+    const firstInvalid = BOOKING_FIELD_ORDER.find((field) => found[field]);
+    if (!firstInvalid) return true;
+    setShowErrors(true);
+    pendingFocus.current = ELEMENT_IDS[firstInvalid];
+    return false;
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const submitTime = new Date();
-    setNow(submitTime);
-    const found = validateBooking(request, submitTime);
-    const firstInvalid = BOOKING_FIELD_ORDER.find((field) => found[field]);
-    if (firstInvalid) {
-      setShowErrors(true);
-      setSentUrl(null);
-      document.getElementById(ELEMENT_IDS[firstInvalid])?.focus();
+    if (!checkRequest(new Date())) {
+      // Already on the form: focus directly, since the step doesn't change.
+      document.getElementById(pendingFocus.current ?? "")?.focus();
+      pendingFocus.current = null;
+      return;
+    }
+    pendingFocus.current = "review";
+    setStep("review");
+  }
+
+  function handleEdit() {
+    pendingFocus.current = ELEMENT_IDS.serviceId;
+    setStep("form");
+  }
+
+  function handleSend() {
+    // Re-check: the chosen slot may have passed while the visitor was reviewing.
+    if (!checkRequest(new Date())) {
+      setStep("form");
       return;
     }
     const url = buildWhatsAppUrl(WHATSAPP_NUMBER, buildBookingMessage(request));
-    // Synchronous in the submit handler so popup blockers treat it as user-initiated.
-    // With noopener the return value is always null, so the fallback link is always shown.
+    // Synchronous in the click handler so popup blockers treat it as user-initiated.
+    // With noopener the return value is always null; the confirmation screen offers "Open WhatsApp again".
     window.open(url, "_blank", "noopener,noreferrer");
     setSentUrl(url);
+    pendingFocus.current = "sent";
+    setStep("sent");
+  }
+
+  function handleReset() {
+    setRequest(EMPTY_REQUEST);
+    setShowErrors(false);
+    setSentUrl(null);
+    pendingFocus.current = ELEMENT_IDS.serviceId;
+    setStep("form");
   }
 
   /** Shared aria wiring for a control. */
@@ -119,6 +174,13 @@ export function BookingForm() {
         ? "No times left today. Please choose another day."
         : `We're closed on ${weekdayName(request.date)}s. Please choose another day.`;
     timePlaceholder = "No times available";
+  }
+
+  if (step === "review") {
+    return <BookingReview request={request} onEdit={handleEdit} onSend={handleSend} headingRef={reviewHeading} />;
+  }
+  if (step === "sent" && sentUrl) {
+    return <BookingSent request={request} whatsappUrl={sentUrl} onReset={handleReset} headingRef={sentHeading} />;
   }
 
   return (
@@ -225,23 +287,6 @@ export function BookingForm() {
         Continue
       </Button>
 
-      <div aria-live="polite">
-        {sentUrl ? (
-          <div className="flex flex-col items-center gap-4 rounded-lg bg-muted p-4 text-center">
-            <p>WhatsApp should open with your booking details. Send the message there to request your appointment.</p>
-            <a
-              href={sentUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 px-5")}
-            >
-              <MessageCircle aria-hidden="true" />
-              Open WhatsApp
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </div>
-        ) : null}
-      </div>
     </form>
   );
 }
