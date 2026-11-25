@@ -1,0 +1,29 @@
+import Image from "next/image";
+import { BUSINESS } from "@/lib/data/business";
+import { BookingLink } from "./BookingLink";
+
+export function Hero() {
+  return (
+    <section aria-labelledby="hero-title" className="relative isolate flex min-h-[85svh] items-center overflow-hidden">
+      <Image
+        src="/images/hero.svg"
+        alt="Inside the Brass & Blade barbershop"
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/80 to-background/40" />
+      <div className="mx-auto w-full max-w-6xl px-6 py-24">
+        <p className="text-xs font-semibold tracking-[0.35em] text-primary uppercase">Barbershop · Est. 2012</p>
+        <h1 id="hero-title" className="mt-4 font-heading text-5xl font-bold sm:text-7xl">
+          {BUSINESS.name}
+        </h1>
+        <p className="mt-4 max-w-xl text-lg text-muted-foreground sm:text-xl">{BUSINESS.tagline}</p>
+        <div className="mt-10">
+          <BookingLink />
+        </div>
+      </div>
+    </section>
+  );
+}
