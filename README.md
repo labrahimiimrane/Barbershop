@@ -122,7 +122,7 @@ Copy `.env.example` to `.env.local` and fill in your values for local developmen
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional | The shop's WhatsApp number, used by every booking and chat link. Use international format, for example `447700900123` or `+44 7700 900123`. It's read at build time. If it's unset or doesn't contain 7–15 digits, the number in `lib/data/business.ts` is used. |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional | The shop's number. It sets every WhatsApp booking and chat link, and the phone number shown in the footer, on the Contact and Privacy pages, and in the structured data (with its tap-to-call link). Use international format, for example `+44 7700 900123`; spaces are kept for display. It's read at build time. If it's unset or doesn't contain 7–15 digits, the `phone` and `whatsappNumber` in `lib/data/business.ts` are used. |
 | `NEXT_PUBLIC_SITE_URL` | Optional | The public site address used for canonical URLs, social previews, the sitemap, and structured data, for example `https://brassandblade.example`. If it's unset, Vercel's production URL (`VERCEL_PROJECT_PRODUCTION_URL`, set automatically) is used, or `http://localhost:3000` in local builds. |
 
 Both values are public: they're inlined into the site. Shop content such as services, barbers, gallery, testimonials, hours and address lives in typed data files under `lib/data/`.

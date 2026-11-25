@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { BUSINESS } from "@/lib/data/business";
 import { phoneHref } from "@/lib/format";
+import { SHOP_PHONE } from "@/lib/whatsapp";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -41,8 +42,8 @@ export default function PrivacyPage() {
           <p>
             This website belongs to {BUSINESS.name}, a barbershop at {BUSINESS.address}. If you have any question about
             your data, call us on{" "}
-            <a href={phoneHref(BUSINESS.phone)} className={linkClass}>
-              {BUSINESS.phone}
+            <a href={phoneHref(SHOP_PHONE)} className={linkClass}>
+              {SHOP_PHONE}
             </a>{" "}
             or send us a WhatsApp message.
           </p>

@@ -7,6 +7,7 @@ import { Intro } from "@/components/home/Intro";
 import { TeamPreview } from "@/components/home/TeamPreview";
 import { Testimonials } from "@/components/home/Testimonials";
 import { BUSINESS } from "@/lib/data/business";
+import { SHOP_PHONE } from "@/lib/whatsapp";
 import { SERVICES } from "@/lib/data/services";
 import { formatPrice } from "@/lib/format";
 import { OG_IMAGE, SITE_URL } from "@/lib/site";
@@ -21,7 +22,7 @@ function businessJsonLd() {
     description: BUSINESS.description,
     url: SITE_URL,
     image: `${SITE_URL}${OG_IMAGE.url}`,
-    telephone: BUSINESS.phone,
+    telephone: SHOP_PHONE,
     address: { "@type": "PostalAddress", streetAddress: BUSINESS.address },
     ...(prices.length > 0
       ? { priceRange: `${formatPrice(Math.min(...prices))} – ${formatPrice(Math.max(...prices))}` }

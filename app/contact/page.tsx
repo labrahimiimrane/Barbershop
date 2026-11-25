@@ -6,6 +6,7 @@ import { OpeningHoursList } from "@/components/site/OpeningHoursList";
 import { WhatsAppChatLink } from "@/components/site/WhatsAppChatLink";
 import { buttonVariants } from "@/components/ui/button";
 import { BUSINESS } from "@/lib/data/business";
+import { SHOP_PHONE } from "@/lib/whatsapp";
 import { pageMetadata } from "@/lib/site";
 import { formatPlatformName, phoneHref } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -56,11 +57,11 @@ export default function ContactPage() {
         <div className="grid gap-6 md:grid-cols-2">
           <Card id="touch-title" title="Get in touch">
             <a
-              href={phoneHref(BUSINESS.phone)}
+              href={phoneHref(SHOP_PHONE)}
               className="mt-4 inline-flex items-center gap-2 rounded-sm text-lg font-medium hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               <Phone aria-hidden="true" className="size-5 text-primary" />
-              {BUSINESS.phone}
+              {SHOP_PHONE}
             </a>
             <p className="mt-2 text-sm text-muted-foreground">Questions? Message us any time on WhatsApp.</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

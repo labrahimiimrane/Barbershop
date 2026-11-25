@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BUSINESS } from "@/lib/data/business";
 import { formatHours, formatPlatformName, phoneHref } from "@/lib/format";
-import { buildWhatsAppUrl, WHATSAPP_NUMBER } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, SHOP_PHONE, WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
 const linkClass =
   "inline-flex min-h-6 items-center rounded-sm text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
@@ -25,8 +25,8 @@ export function SiteFooter() {
           <h2 className={headingClass}>Contact</h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
-              <a href={phoneHref(BUSINESS.phone)} className={linkClass}>
-                {BUSINESS.phone}
+              <a href={phoneHref(SHOP_PHONE)} className={linkClass}>
+                {SHOP_PHONE}
               </a>
             </li>
             <li>
