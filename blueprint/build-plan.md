@@ -41,5 +41,5 @@ Start with your first real slice of functionality.
 
 - [x] 13. **Responsive Design Optimization** - Refine layouts and interactions for mobile, tablet, and desktop.
 - [x] 14. **Animations and Interactions** - Add subtle animations, transitions, and polished hover effects.
-- [ ] 15. **Accessibility and Performance** - Improve keyboard navigation, semantic HTML, image optimization, and loading performance.
+- [x] 15. **Accessibility and Performance** - Improve keyboard navigation, semantic HTML, image optimization, and loading performance.
 - [ ] 16. **Deployment** - Configure and deploy the finished website to Vercel.

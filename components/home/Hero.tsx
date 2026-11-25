@@ -9,7 +9,8 @@ export function Hero() {
         src="/images/hero.svg"
         alt="Inside the Brass & Blade barbershop"
         fill
-        priority
+        fetchPriority="high"
+        loading="eager"
         sizes="100vw"
         className="-z-20 object-cover"
       />
