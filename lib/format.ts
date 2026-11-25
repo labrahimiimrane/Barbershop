@@ -9,3 +9,10 @@ export function formatPrice(price: number): string {
 export function formatHours(entry: OpeningHours): string {
   return entry.closed ? "Closed" : `${entry.open} – ${entry.close}`;
 }
+
+/** Whole-star rating in 1–5, or null when missing or out of range (renders no stars). */
+export function normalizeRating(rating?: number): number | null {
+  if (rating === undefined || !Number.isFinite(rating)) return null;
+  const rounded = Math.round(rating);
+  return rounded >= 1 && rounded <= 5 ? rounded : null;
+}
