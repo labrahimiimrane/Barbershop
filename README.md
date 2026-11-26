@@ -15,7 +15,7 @@ Visitors can:
 
 Booking takes a few taps. The visitor fills in a short form, reviews it, and sends the request as a pre-filled WhatsApp message. The shop then confirms the appointment by hand. There is no backend or database: every page is static, and booking is a WhatsApp handoff.
 
-> Brass & Blade, its barbers, address, phone number and reviews are fictional. The photos are Unsplash stock images (see [Credits](#credits)).
+> Brass & Blade, its barbers, address and reviews are fictional. The phone and WhatsApp number is real, so booking and chat messages sent from the site reach a real WhatsApp account. The photos are Unsplash stock images (see [Credits](#credits)).
 
 ## Key features
 
@@ -175,4 +175,4 @@ The site deploys to [Vercel](https://vercel.com) with the default Next.js settin
 ## Credits
 
 - **Photos:** [Unsplash](https://unsplash.com), used under the [Unsplash License](https://unsplash.com/license). Photographers and source links are listed in [`public/images/CREDITS.md`](public/images/CREDITS.md). The people pictured are stock models, not the fictional barbers.
-- **Brand and content:** Brass & Blade, its staff, contact details and reviews are invented for this portfolio project.
+- **Brand and content:** Brass & Blade, its staff, address and reviews are invented for this portfolio project. The contact number is real.
