@@ -49,6 +49,8 @@ const EMPTY_REQUEST: BookingRequest = {
 
 export function BookingForm() {
   const searchParams = useSearchParams();
+  // A barber chosen from their card (?barber=<id>) is fixed for this booking.
+  const lockedBarber = BARBERS.find((barber) => barber.id === searchParams.get("barber"));
   const [request, setRequest] = useState<BookingRequest>(() => ({
     ...resolveBookingParams({ service: searchParams.get("service"), barber: searchParams.get("barber") }),
     date: "",
@@ -146,7 +148,7 @@ export function BookingForm() {
   }
 
   function handleReset() {
-    setRequest(EMPTY_REQUEST);
+    setRequest({ ...EMPTY_REQUEST, barberId: lockedBarber?.id ?? NO_PREFERENCE });
     setShowErrors(false);
     setSentUrl(null);
     pendingFocus.current = ELEMENT_IDS.serviceId;
@@ -207,16 +209,35 @@ export function BookingForm() {
         </SelectControl>
       </Field>
 
-      <Field id="barber" label="Barber" error={errors.barberId}>
-        <SelectControl id="barber" name="barber" value={request.barberId} onChange={(e) => update("barberId", e.target.value)} {...aria("barberId")}>
-          <option value={NO_PREFERENCE}>No preference</option>
-          {BARBERS.map((barber) => (
-            <option key={barber.id} value={barber.id}>
-              {barber.name}
-            </option>
-          ))}
-        </SelectControl>
-      </Field>
+      {lockedBarber ? (
+        <Field
+          id="barber"
+          label="Barber"
+          helper={
+            <>
+              You chose {lockedBarber.name} on their profile. To pick someone else,{" "}
+              {/* A full page load resets the form, including the lock. */}
+              <a href="/book" className="rounded-sm text-primary underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
+                start a new booking
+              </a>
+              .
+            </>
+          }
+        >
+          <input id="barber" name="barber" readOnly value={lockedBarber.name} aria-describedby="barber-help" className={CONTROL_CLASS} />
+        </Field>
+      ) : (
+        <Field id="barber" label="Barber" error={errors.barberId}>
+          <SelectControl id="barber" name="barber" value={request.barberId} onChange={(e) => update("barberId", e.target.value)} {...aria("barberId")}>
+            <option value={NO_PREFERENCE}>No preference</option>
+            {BARBERS.map((barber) => (
+              <option key={barber.id} value={barber.id}>
+                {barber.name}
+              </option>
+            ))}
+          </SelectControl>
+        </Field>
+      )}
 
       <div className="grid gap-6 sm:grid-cols-2">
         <Field id="date" label="Date" error={errors.date}>

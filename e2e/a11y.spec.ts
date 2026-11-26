@@ -68,6 +68,12 @@ test.describe("axe interactive states", () => {
     expect(await axeViolations(page), "/book errors").toEqual([]);
   });
 
+  test("/book with a locked barber", async ({ page }) => {
+    await gotoReady(page, "/book?barber=marco-vitale");
+    await expect(page.locator("#barber")).toHaveAttribute("readonly", "");
+    expect(await axeViolations(page), "/book locked barber").toEqual([]);
+  });
+
   test("/book review step", async ({ page }) => {
     await gotoReady(page, "/book");
     await fillValidBooking(page);
