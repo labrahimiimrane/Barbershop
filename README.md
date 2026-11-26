@@ -2,6 +2,8 @@
 
 **Sharp cuts. Classic craft.**
 
+**Live site:** [brass-blade-barbershop.vercel.app](https://brass-blade-barbershop.vercel.app)
+
 Brass & Blade is a premium, responsive website for a neighbourhood barbershop. It's built as a portfolio project, designed and engineered as if for a real client.
 
 Visitors can:
@@ -123,7 +125,7 @@ Copy `.env.example` to `.env.local` and fill in your values for local developmen
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional | The shop's number. It sets every WhatsApp booking and chat link, and the phone number shown in the footer, on the Contact and Privacy pages, and in the structured data (with its tap-to-call link). Use international format, for example `+44 7700 900123`; spaces are kept for display. It's read at build time. If it's unset or doesn't contain 7–15 digits, the `phone` and `whatsappNumber` in `lib/data/business.ts` are used. |
-| `NEXT_PUBLIC_SITE_URL` | Optional | The public site address used for canonical URLs, social previews, the sitemap, and structured data, for example `https://brassandblade.example`. If it's unset, Vercel's production URL (`VERCEL_PROJECT_PRODUCTION_URL`, set automatically) is used, or `http://localhost:3000` in local builds. |
+| `NEXT_PUBLIC_SITE_URL` | Optional | The public site address used for canonical URLs, social previews, the sitemap, and structured data, for example `https://brass-blade-barbershop.vercel.app`. Set it in Vercel to the address visitors use. If it's unset, Vercel's automatic production URL (`VERCEL_PROJECT_PRODUCTION_URL`) is used, which can be a different generated domain from the one you share, or `http://localhost:3000` in local builds. |
 
 Both values are public: they're inlined into the site. Shop content such as services, barbers, gallery, testimonials, hours and address lives in typed data files under `lib/data/`.
 
@@ -167,7 +169,7 @@ The site deploys to [Vercel](https://vercel.com) with the default Next.js settin
 
 1. Import the repository in Vercel.
 2. Keep the default build command (`npm run build`) and output.
-3. Optionally, add `NEXT_PUBLIC_WHATSAPP_NUMBER`, and `NEXT_PUBLIC_SITE_URL` if you use a custom domain, in **Project Settings → Environment Variables**.
+3. In **Project Settings → Environment Variables**, set `NEXT_PUBLIC_SITE_URL` to the address visitors use, for example `https://brass-blade-barbershop.vercel.app`. Without it, canonical URLs, share previews and the sitemap fall back to Vercel's automatic production URL, which can be a different domain. Optionally, also set `NEXT_PUBLIC_WHATSAPP_NUMBER`, for example `+44 7700 900123`.
 4. Deploy. Every route is static, so no server-side configuration or database is needed.
 
 ## Credits
